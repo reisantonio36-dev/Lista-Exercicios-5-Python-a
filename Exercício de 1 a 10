@@ -1,0 +1,245 @@
+while True:
+    print("\n===== LISTA DE EXERCÍCIOS 5 =====")
+    print("1 - Questão 1")
+    print("2 - Questão 2")
+    print("3 - Questão 3")
+    print("4 - Questão 4")
+    print("5 - Questão 5")
+    print("6 - Questão 6")
+    print("7 - Questão 7")
+    print("8 - Questão 8")
+    print("9 - Questão 9")
+    print("10 - Questão 10")
+    print("0 - Sair")
+
+    opcao = int(input("Escolha uma opção: "))
+
+    if opcao == 1:
+        divida = float(input("Digite o valor da dívida: R$ "))
+
+        print("\nValor da Dívida\tJuros\tParcelas\tValor da Parcela")
+
+        parcelas = [1, 3, 6, 9, 12]
+        juros = [0, 10, 15, 20, 25]
+
+        for i in range(len(parcelas)):
+            valor_juros = divida * juros[i] / 100
+            total = divida + valor_juros
+            valor_parcela = total / parcelas[i]
+
+            print(f"R$ {total:.2f}\tR$ {valor_juros:.2f}\t{parcelas[i]}\t\tR$ {valor_parcela:.2f}")
+
+    elif opcao == 2:
+        faixa1 = faixa2 = faixa3 = faixa4 = 0
+
+        while True:
+            num = float(input("Digite um número (negativo encerra): "))
+
+            if num < 0:
+                break
+            elif num <= 25:
+                faixa1 += 1
+            elif num <= 50:
+                faixa2 += 1
+            elif num <= 75:
+                faixa3 += 1
+            elif num <= 100:
+                faixa4 += 1
+
+        print("[0-25]:", faixa1)
+        print("[26-50]:", faixa2)
+        print("[51-75]:", faixa3)
+        print("[76-100]:", faixa4)
+
+    elif opcao == 3:
+        total = 0
+
+        while True:
+            codigo = int(input("Código do produto (0 encerra): "))
+
+            if codigo == 0:
+                break
+
+            qtd = int(input("Quantidade: "))
+
+            if codigo == 100:
+                valor = 1.20
+            elif codigo == 101:
+                valor = 1.30
+            elif codigo == 102:
+                valor = 1.50
+            elif codigo == 103:
+                valor = 1.20
+            elif codigo == 104:
+                valor = 1.30
+            elif codigo == 105:
+                valor = 1.00
+            else:
+                print("Código inválido!")
+                continue
+
+            subtotal = valor * qtd
+            total += subtotal
+
+            print("Valor do item: R$", subtotal)
+
+        print("Total geral: R$", total)
+
+    elif opcao == 4:
+        cand1 = cand2 = cand3 = cand4 = 0
+        nulos = brancos = total = 0
+
+        while True:
+            voto = int(input("Vote (0 encerra): "))
+
+            if voto == 0:
+                break
+
+            total += 1
+
+            if voto == 1:
+                cand1 += 1
+            elif voto == 2:
+                cand2 += 1
+            elif voto == 3:
+                cand3 += 1
+            elif voto == 4:
+                cand4 += 1
+            elif voto == 5:
+                nulos += 1
+            elif voto == 6:
+                brancos += 1
+
+        print("José:", cand1)
+        print("João:", cand2)
+        print("Maria:", cand3)
+        print("Ana:", cand4)
+        print("Nulos:", nulos)
+        print("Brancos:", brancos)
+
+        if total > 0:
+            print("Percentual Nulos:", (nulos / total) * 100, "%")
+            print("Percentual Brancos:", (brancos / total) * 100, "%")
+
+    elif opcao == 5:
+        gabarito = ["A", "B", "C", "D", "E", "E", "D", "C", "B", "A"]
+
+        total_alunos = 0
+        soma_notas = 0
+        maior = 0
+        menor = 10
+
+        while True:
+            acertos = 0
+
+            for i in range(10):
+                resp = input(f"Questão {i+1}: ").upper()
+
+                if resp == gabarito[i]:
+                    acertos += 1
+
+            print("Nota:", acertos)
+
+            total_alunos += 1
+            soma_notas += acertos
+
+            if acertos > maior:
+                maior = acertos
+
+            if acertos < menor:
+                menor = acertos
+
+            continuar = input("Outro aluno? (S/N): ").upper()
+
+            if continuar == "N":
+                break
+
+        print("Maior acerto:", maior)
+        print("Menor acerto:", menor)
+        print("Total alunos:", total_alunos)
+        print("Média:", soma_notas / total_alunos)
+
+    elif opcao == 6:
+        while True:
+            atleta = input("Nome do atleta: ")
+
+            if atleta == "":
+                break
+
+            saltos = []
+
+            for i in range(5):
+                salto = float(input(f"Salto {i+1}: "))
+                saltos.append(salto)
+
+            melhor = max(saltos)
+            pior = min(saltos)
+
+            saltos.remove(melhor)
+            saltos.remove(pior)
+
+            media = sum(saltos) / 3
+
+            print("Melhor salto:", melhor)
+            print("Pior salto:", pior)
+            print("Média:", media)
+
+    elif opcao == 7:
+        atleta = input("Nome do ginasta: ")
+
+        notas = []
+
+        for i in range(7):
+            nota = float(input("Nota: "))
+            notas.append(nota)
+
+        melhor = max(notas)
+        pior = min(notas)
+
+        notas.remove(melhor)
+        notas.remove(pior)
+
+        media = sum(notas) / 5
+
+        print("Atleta:", atleta)
+        print("Melhor nota:", melhor)
+        print("Pior nota:", pior)
+        print("Média:", round(media, 2))
+
+    elif opcao == 8:
+        numero = input("Digite um número inteiro: ")
+
+        invertido = numero[::-1]
+
+        print("Número invertido:", invertido)
+
+    elif opcao == 9:
+        n = int(input("Quantidade de termos: "))
+
+        soma = 0
+        denominador = 1
+
+        for numerador in range(1, n + 1):
+            soma += numerador / denominador
+            print(f"{numerador}/{denominador}", end=" ")
+
+            denominador += 2
+
+        print("\nSoma =", soma)
+
+    elif opcao == 10:
+        n = int(input("Digite N: "))
+
+        h = 0
+
+        for i in range(1, n + 1):
+            h += 1 / i
+
+        print("H =", h)
+
+    elif opcao == 0:
+        print("Programa encerrado!")
+        break
+
+    else:
+        print("Opção inválida!")
