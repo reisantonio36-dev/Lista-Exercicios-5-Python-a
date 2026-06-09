@@ -1,0 +1,195 @@
+while True:
+    print("\n===== QUESTÕES 11 A 20 =====")
+    print("11 - Série S")
+    print("12 - Soma das Diagonais")
+    print("13 - Contar Elemento na Matriz")
+    print("14 - Matriz Transposta")
+    print("15 - Maior e Menor Elemento")
+    print("16 - Matriz com Produto dos Índices")
+    print("17 - Verificar Matriz Quadrada")
+    print("18 - Inverter Linhas da Matriz")
+    print("19 - Vogais e Consoantes")
+    print("20 - Inverter String")
+    print("0 - Sair")
+
+    opcao = int(input("Escolha uma opção: "))
+
+    if opcao == 11:
+        n = int(input("Quantidade de termos: "))
+        soma = 0
+        denominador = 1
+
+        for numerador in range(1, n + 1):
+            soma += numerador / denominador
+            denominador += 2
+
+        print("Soma da série =", soma)
+
+    elif opcao == 12:
+        n = int(input("Ordem da matriz quadrada: "))
+
+        matriz = []
+
+        for i in range(n):
+            linha = []
+            for j in range(n):
+                linha.append(int(input(f"Elemento [{i}][{j}]: ")))
+            matriz.append(linha)
+
+        diagonal_principal = 0
+        diagonal_secundaria = 0
+
+        for i in range(n):
+            diagonal_principal += matriz[i][i]
+            diagonal_secundaria += matriz[i][n - 1 - i]
+
+        print("Soma diagonal principal:", diagonal_principal)
+        print("Soma diagonal secundária:", diagonal_secundaria)
+
+    elif opcao == 13:
+        linhas = int(input("Linhas: "))
+        colunas = int(input("Colunas: "))
+
+        matriz = []
+
+        for i in range(linhas):
+            linha = []
+            for j in range(colunas):
+                linha.append(int(input(f"Elemento [{i}][{j}]: ")))
+            matriz.append(linha)
+
+        elemento = int(input("Elemento a procurar: "))
+        contador = 0
+
+        for linha in matriz:
+            contador += linha.count(elemento)
+
+        print("Quantidade encontrada:", contador)
+
+    elif opcao == 14:
+        linhas = int(input("Linhas: "))
+        colunas = int(input("Colunas: "))
+
+        matriz = []
+
+        for i in range(linhas):
+            linha = []
+            for j in range(colunas):
+                linha.append(int(input(f"Elemento [{i}][{j}]: ")))
+            matriz.append(linha)
+
+        transposta = []
+
+        for j in range(colunas):
+            linha = []
+            for i in range(linhas):
+                linha.append(matriz[i][j])
+            transposta.append(linha)
+
+        print("Matriz Transposta:")
+        for linha in transposta:
+            print(linha)
+
+    elif opcao == 15:
+        linhas = int(input("Linhas: "))
+        colunas = int(input("Colunas: "))
+
+        matriz = []
+
+        for i in range(linhas):
+            linha = []
+            for j in range(colunas):
+                linha.append(int(input(f"Elemento [{i}][{j}]: ")))
+            matriz.append(linha)
+
+        maior = matriz[0][0]
+        menor = matriz[0][0]
+
+        for linha in matriz:
+            for valor in linha:
+                if valor > maior:
+                    maior = valor
+                if valor < menor:
+                    menor = valor
+
+        print("Maior elemento:", maior)
+        print("Menor elemento:", menor)
+
+    elif opcao == 16:
+        linhas = int(input("Linhas: "))
+        colunas = int(input("Colunas: "))
+
+        matriz = []
+
+        for i in range(linhas):
+            linha = []
+            for j in range(colunas):
+                linha.append(i * j)
+            matriz.append(linha)
+
+        print("Matriz:")
+        for linha in matriz:
+            print(linha)
+
+    elif opcao == 17:
+        linhas = int(input("Número de linhas: "))
+        colunas = int(input("Número de colunas: "))
+
+        matriz = []
+
+        for i in range(linhas):
+            linha = []
+            for j in range(colunas):
+                linha.append(int(input(f"Elemento [{i}][{j}]: ")))
+            matriz.append(linha)
+
+        quadrada = linhas == colunas
+
+        print(quadrada)
+
+    elif opcao == 18:
+        linhas = int(input("Linhas: "))
+        colunas = int(input("Colunas: "))
+
+        matriz = []
+
+        for i in range(linhas):
+            linha = []
+            for j in range(colunas):
+                linha.append(int(input(f"Elemento [{i}][{j}]: ")))
+            matriz.append(linha)
+
+        invertida = matriz[::-1]
+
+        print("Nova matriz:")
+        for linha in invertida:
+            print(linha)
+
+    elif opcao == 19:
+        texto = input("Digite uma frase: ").lower()
+
+        vogais = 0
+        consoantes = 0
+
+        for letra in texto:
+            if letra in "aeiou":
+                vogais += 1
+            elif letra.isalpha():
+                consoantes += 1
+
+        print("Vogais:", vogais)
+        print("Consoantes:", consoantes)
+
+    elif opcao == 20:
+        texto = input("Digite uma string: ")
+
+        invertida = texto[::-1]
+
+        print("String invertida:", invertida)
+
+    elif opcao == 0:
+        print("Programa encerrado!")
+        break
+
+    else:
+        print("Opção inválida!")
